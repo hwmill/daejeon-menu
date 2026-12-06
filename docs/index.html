@@ -7,6 +7,13 @@
 <meta name="description" content="정부대전청사 구내식당 주간 식단표 모음 (매일 자동 갱신)">
 <meta property="og:title" content="정부대전청사 구내식당 식단표">
 <meta property="og:description" content="1·2동, 3·4동, 양식당, 후생동 식단을 한 화면에서">
+<!-- 홈 화면에 앱처럼 설치 (manifest·아이콘·sw.js는 docs/에 고정 파일로 둔다) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#21409a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="식단표">
 <style>
   :root {
     --bg: #f4f6fb; --card: #fff; --text: #1d2433; --muted: #667085;
@@ -69,5 +76,6 @@
 </main>
 <footer>이미지를 누르면 원본 크기로 열립니다 (확대 가능)<br>
 출처: <a href="https://www.gbmo.go.kr/chungsa/dv/dietView/selectDietCalendarView.do?mi=1277&gbd=CD003" target="_blank" rel="noopener">행정안전부 정부청사관리본부</a></footer>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

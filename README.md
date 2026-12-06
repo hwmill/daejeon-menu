@@ -8,3 +8,4 @@
 - `build_site.py`: 식단 이미지를 받아 `docs/`에 페이지 생성
 - `.github/workflows/update-menu.yml`: 매일 실행 + 변경 사항 커밋
 - 지금 바로 갱신: Actions 탭 → "식단표 갱신" → Run workflow
+- 폰 홈 화면에 앱으로 설치: 안드로이드 Chrome 메뉴(⋮) → **홈 화면에 추가 → 설치** / 아이폰 Safari 공유(□↑) → **홈 화면에 추가**. 설치 파일은 `docs/manifest.webmanifest`·`docs/sw.js`·`docs/icons/`(고정 파일, `build_site.py`가 지우지 않음). 아이콘을 바꾸려면 `node tools/make-icons.mjs`
