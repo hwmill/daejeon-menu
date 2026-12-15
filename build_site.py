@@ -99,6 +99,8 @@ def fetch_menu(code, name):
         path, ext = d.get("fileStreCours"), (d.get("fileExtsn") or "").lower()
         if d.get("dietDate"):
             week = datetime.fromtimestamp(d["dietDate"] / 1000, KST)
+    except requests.ConnectionError:
+        raise  # 사이트 접속 자체가 안 됨 → 같은 사이트의 일반 페이지도 안 되므로 바로 실패
     except (requests.RequestException, ValueError, KeyError, TypeError, IndexError):
         print(f"  {name}: 조회 API 실패 → 일반 페이지에서 찾기")
         path = find_image_from_page(code)
@@ -115,12 +117,18 @@ def fetch_menu(code, name):
 
 def fetch_menus():
     menus = []
+    site_down = False
     for code, name in get_restaurants():
+        if site_down:  # 앞 식당에서 접속 자체가 안 됐으면 나머지는 시도하지 않음 (20분 넘게 걸리는 것 방지)
+            print(f"  {name}: 사이트 접속 불가 → 건너뜀, 이전 식단 유지")
+            menus.append({"code": code, "name": name, "status": "failed"})
+            continue
         try:
             menus.append(fetch_menu(code, name))
         except Exception as e:  # 어떤 오류든 이 식당만 실패 처리하고 나머지는 계속
             print(f"  {name}: 가져오기 실패 ({e}) → 이전 식단 유지")
             menus.append({"code": code, "name": name, "status": "failed"})
+            site_down = isinstance(e, requests.ConnectionError)
     return menus
 
 
